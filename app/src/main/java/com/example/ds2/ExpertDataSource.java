@@ -53,7 +53,10 @@ public class ExpertDataSource {
                 "Tarek Mejri", "Peintre", 30.0, "99887766", "tarek.peinture@mail.tn",
                 33.8815, 10.0982, true, android.R.drawable.ic_menu_view));
 
-       
+        listeExperts.add(new Expert(
+                "Ines Dridi", "Réparateur Électroménager", 62.0, "54321987", "ines.electro@mail.tn",
+                37.2744, 9.8739, false, android.R.drawable.ic_menu_help));
+
         return listeExperts;
     }
 }
