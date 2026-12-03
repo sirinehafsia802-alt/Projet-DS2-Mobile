@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout mte3 ligne wa7da fel ListView: icone, infos w pastille -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- Icone mte3 la specialite -->
+    <ImageView
+        android:id="@+id/imgIconeExpert"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/icone_specialite" />
+
+    <!-- Nom en gras, specialite w tarif -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtNomExpert"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSpecialiteExpert"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#555555"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtTarifExpert"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#222222"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Pastille ronde verte ou rouge -->
+    <ImageView
+        android:id="@+id/imgPastilleDispo"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:contentDescription="@string/pastille_disponibilite"
+        android:src="@drawable/pastille_verte" />
+
+</LinearLayout>
