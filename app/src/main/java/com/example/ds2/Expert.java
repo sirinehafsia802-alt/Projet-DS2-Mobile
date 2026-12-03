@@ -12,7 +12,7 @@ public class Expert {
     private boolean estDisponible;
     private int iconeResId;
 
-    // initialisation wa9et la création de l'expert
+    // initialisation wa9et la création de l'expert et Ouvrier
     public Expert(String nom, String specialite, double tarifHoraire, String telephone,
                   String email, double latitude, double longitude, boolean estDisponible, int iconeResId) {
         this.nom = nom;
