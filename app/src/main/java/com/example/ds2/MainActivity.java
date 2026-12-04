@@ -2,7 +2,9 @@ package com.example.ds2;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,10 +16,10 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 import java.util.List;
 
-// Activite louwla mte3 l annuaire f package com.example.ds2
+
 public class MainActivity extends AppCompatActivity {
 
-    // Les cles mte3 putExtra b initiales en majuscules
+    // les cles mte3 putExtra
     public static final String CLE_NOM = "SH_EXPERT_NOM";
     public static final String CLE_SPECIALITE = "SH_EXPERT_SPECIALITE";
     public static final String CLE_TARIF = "SH_EXPERT_TARIF";
@@ -30,9 +32,11 @@ public class MainActivity extends AppCompatActivity {
     public static final String CLE_RANG = "SH_EXPERT_RANG";
     public static final String CLE_TOTAL = "SH_EXPERT_TOTAL";
 
+    // liste kemla mte3 les experts :tetbadalch
     private List<Expert> tousLesExperts;
-    private List<Expert> listeAffichee;
+    // adapter wa7ed bark, naamlouh 1 seule fois
     private ExpertAdapter adapter;
+    private TextView txtCompteur;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,29 +44,41 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
+        // nzidou l espace mte3 status bar w navigation bar bech l contenu ma yet5abech
+        View header = findViewById(R.id.enteteHeader);
+        ListView listViewExperts = findViewById(R.id.listViewExperts);
+        final int headerTopBase = header.getPaddingTop();
+        final int listeBottomBase = listViewExperts.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            header.setPadding(header.getPaddingLeft(), headerTopBase + systemBars.top,
+                    header.getPaddingRight(), header.getPaddingBottom());
+            listViewExperts.setPadding(listViewExperts.getPaddingLeft(), listViewExperts.getPaddingTop(),
+                    listViewExperts.getPaddingRight(), listeBottomBase + systemBars.bottom);
             return insets;
         });
 
         SwitchCompat switchDisponibles = findViewById(R.id.switchDisponibles);
-        ListView listViewExperts = findViewById(R.id.listViewExperts);
+        txtCompteur = findViewById(R.id.txtCompteur);
 
-        // Njoubou les 12 experts mel ExpertDataSource
+        // jbt les 12 experts men ExpertDataSource
         tousLesExperts = ExpertDataSource.getExperts();
-        listeAffichee = new ArrayList<>(tousLesExperts);
 
-        // N3mlou instance wa7da mte3 ExpertAdapter bla man3awdou nbadlouha fel filtre
-        adapter = new ExpertAdapter(this, listeAffichee);
+        // n3mlou instance wa7da mte3 ExpertAdapter w ma n3awdouhech fel filtre
+        adapter = new ExpertAdapter(this, new ArrayList<>(tousLesExperts));
         listViewExperts.setAdapter(adapter);
+        mettreAJourCompteur();
 
-        // Ki nbadlou l filtre, nbadlou l liste mte3 nafes l adapter
+        // ki nbadlou l filtre, nbadlou l liste mte3 nafs l adapter
         switchDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> appliquerFiltre(isChecked));
 
-        // Ki nenzlou 3la ligne, n7ellou DetailActivity b Intent explicite
+        // ki nenzlou 3la ligne, n7ellou DetailActivity b Intent explicite
         listViewExperts.setOnItemClickListener((parent, view, position, id) -> {
-            Expert expertSelectionne = listeAffichee.get(position);
+            // l expert l mekhtar men l liste l dhahra db
+            Expert expertSelectionne = adapter.getItem(position);
+            if (expertSelectionne == null) {
+                return;
+            }
 
             Intent intent = new Intent(MainActivity.this, DetailActivity.class);
             intent.putExtra(CLE_NOM, expertSelectionne.getNom());
@@ -75,15 +91,15 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(CLE_DISPONIBLE, expertSelectionne.isEstDisponible());
             intent.putExtra(CLE_ICONE, expertSelectionne.getIconeResId());
 
-            // Rang w total fel liste affichée (position yebda mel 0)
+            // rang w total fel liste el dhahra (position tebda men 0 donc nzidou 1)
             intent.putExtra(CLE_RANG, position + 1);
-            intent.putExtra(CLE_TOTAL, listeAffichee.size());
+            intent.putExtra(CLE_TOTAL, adapter.getCount());
 
             startActivity(intent);
         });
     }
 
-    // Nfiltriw les experts selon l etat mte3 l filtre sans recréer l adapter
+    // nfiltriw les experts selon letat mte3 lfiltre meghir ma n3awdou n3mlou l adapter
     private void appliquerFiltre(boolean afficherUniquementDisponibles) {
         List<Expert> resultat = new ArrayList<>();
         for (Expert expert : tousLesExperts) {
@@ -92,5 +108,12 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         adapter.mettreAJourListe(resultat);
+        mettreAJourCompteur();
+    }
+
+    // na3mlou affichage lnbre mte3 les experts li dhahrin
+    private void mettreAJourCompteur() {
+        int n = adapter.getCount();
+        txtCompteur.setText(n + (n > 1 ? " experts affichés" : " expert affiché"));
     }
 }
