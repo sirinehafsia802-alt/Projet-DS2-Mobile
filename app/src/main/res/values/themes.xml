@@ -1,9 +1,9 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.DS2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Theme.DS2" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/bleu_nuit</item>
+        <item name="colorPrimaryDark">@color/bleu_nuit</item>
+        <item name="colorAccent">@color/orange</item>
+        <item name="android:statusBarColor">@color/bleu_nuit</item>
+        <item name="android:windowBackground">@color/fond</item>
     </style>
-
-    <style name="Theme.DS2" parent="Base.Theme.DS2" />
 </resources>
